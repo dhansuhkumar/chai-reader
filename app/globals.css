@@ -11,38 +11,40 @@
 
 @theme {
   /* ─── Surfaces ───────────────────────────────────────────────────────────── */
-  --color-surface-page:   #F8FAFC;
-  --color-surface-card:   #FFFFFF;
-  --color-surface-hero:   #F1F5F9;
-  --color-surface-footer: #F4F9FF;
+  --color-surface-page:    #F8FAFC;
+  --color-surface-card:    #FFFFFF;
+  --color-surface-hero:    #F1F5F9;
+  --color-surface-footer:  #F4F9FF;
+  /* Warm cream sidebar — matches Figma's left-panel background */
+  --color-surface-sidebar: #FFFDF3;
 
   /* ─── Brand (logo + links ONLY — not used for buttons) ───────────────────── */
-  --color-logo-blue:      #0D5FD6;
+  --color-logo-blue:       #0D5FD6;
 
   /* ─── Primary Buttons ────────────────────────────────────────────────────── */
-  --color-btn-primary:    #2E2E2E;
+  --color-btn-primary:     #2E2E2E;
 
   /* ─── Accent ─────────────────────────────────────────────────────────────── */
-  --color-accent-red:     #C62123;
+  --color-accent-red:      #C62123;
 
   /* ─── Text ───────────────────────────────────────────────────────────────── */
-  --color-text-primary:   #0F172A;
-  --color-text-muted:     #64748B;
+  --color-text-primary:    #0F172A;
+  --color-text-muted:      #64748B;
 
   /* ─── Borders ────────────────────────────────────────────────────────────── */
-  --color-border:         #E4E4E4;
-  --color-border-subtle:  #EAEAE6;
+  --color-border:          #E4E4E4;
+  --color-border-subtle:   #EAEAE6;
 
   /* ─── Dark Pill Chips ────────────────────────────────────────────────────── */
-  --color-pill-dark:      #1E293B;
+  --color-pill-dark:       #1E293B;
 
   /* ─── Category Pastel Circles ────────────────────────────────────────────── */
-  --color-pastel-blue:    #C9E2F4;
-  --color-pastel-peach:   #FFE4CF;
-  --color-pastel-cyan:    #E7FAFB;
-  --color-pastel-tan:     #FFEAD9;
-  --color-pastel-aqua:    #A4EFFE;
-  --color-pastel-yellow:  #FFF8D7;
+  --color-pastel-blue:     #C9E2F4;
+  --color-pastel-peach:    #FFE4CF;
+  --color-pastel-cyan:     #E7FAFB;
+  --color-pastel-tan:      #FFEAD9;
+  --color-pastel-aqua:     #A4EFFE;
+  --color-pastel-yellow:   #FFF8D7;
 
   /* ─── Typography ─────────────────────────────────────────────────────────── */
   /* TODO: verify exact family name against Figma Dev Mode — click any text layer */
@@ -85,6 +87,7 @@ body {
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* ─── Scrollbar Utilities ─────────────────────────────────────────────────── */
@@ -115,4 +118,57 @@ body {
 .card-hover:hover {
   transform: translateY(-4px) scale(1.02);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DARK MODE
+   Activated by adding the `dark` class to the <html> element via ThemeToggle.
+   All design tokens are overridden here — Tailwind utility classes that
+   reference CSS variables update automatically with no `dark:` prefixes needed.
+   ══════════════════════════════════════════════════════════════════════════ */
+html.dark {
+  /* Surfaces */
+  --color-surface-page:    #0F172A;
+  --color-surface-card:    #1E293B;
+  --color-surface-hero:    #162032;
+  --color-surface-footer:  #0A1628;
+  --color-surface-sidebar: #0A1628;
+
+  /* Text */
+  --color-text-primary:    #F1F5F9;
+  --color-text-muted:      #94A3B8;
+
+  /* Borders */
+  --color-border:          #334155;
+  --color-border-subtle:   #253347;
+
+  /* Buttons — dark mode primary stays readable */
+  --color-btn-primary:     #E2E8F0;
+
+  /* Dark pill chips */
+  --color-pill-dark:       #334155;
+
+  /* Pastel circles — desaturated / dark tinted */
+  --color-pastel-blue:     #162d46;
+  --color-pastel-peach:    #3d2015;
+  --color-pastel-cyan:     #0d2d38;
+  --color-pastel-tan:      #3d2010;
+  --color-pastel-aqua:     #0a2d40;
+  --color-pastel-yellow:   #2d2800;
+}
+
+/* Dark mode shimmer */
+html.dark .shimmer {
+  background: linear-gradient(
+    90deg,
+    #1E293B 25%,
+    #2D4055 50%,
+    #1E293B 75%
+  );
+  background-size: 200% 100%;
+}
+
+/* Dark mode card hover — slightly more shadow */
+html.dark .card-hover:hover {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
 }

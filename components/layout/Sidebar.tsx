@@ -19,7 +19,7 @@ const navItems = [
   { label: "Browse",       href: "/",               icon: Compass   },
   { label: "New Arrivals", href: "/shelf/new-arrivals", icon: Sparkles  },
   { label: "Best Sellers", href: "/shelf/best-sellers", icon: TrendingUp },
-  { label: "Self Help",    href: "/shelf/self-help",    icon: Brain     },
+  { label: "Self help",    href: "/shelf/self-help",    icon: Brain     },
   { label: "Business",     href: "/shelf/business",     icon: Briefcase },
   { label: "Tech",         href: "/shelf/tech-books",   icon: Code2     },
   { label: "Kids",         href: "/shelf/kids",         icon: Smile     },
@@ -33,11 +33,10 @@ interface SidebarProps {
 
 /**
  * Left navigation sidebar.
+ * Warm cream background (#FFFDF3) in light mode to match Figma exact specs.
  * Desktop: 240px fixed column with full icon + label nav items.
- * Tablet (md): 64px icon-only strip (labels hidden).
+ * Tablet (md): 64px icon-only strip.
  * Mobile: hidden — replaced by <BottomNav />.
- *
- * Active state: full-width red pill (#C62123) with white text.
  */
 export function Sidebar({ className }: SidebarProps) {
   const pathname = usePathname();
@@ -47,30 +46,30 @@ export function Sidebar({ className }: SidebarProps) {
       className={cn(
         "hidden md:flex flex-col",
         "w-16 lg:w-60",
-        "min-h-screen bg-surface-page border-r border-border-subtle",
+        "min-h-screen bg-surface-sidebar border-r border-border-subtle/60",
         "fixed top-0 left-0 z-30",
-        "pt-4 pb-6",
-        "transition-[width] duration-300",
+        "pt-6 pb-6",
+        "transition-[width,background-color] duration-300",
         className,
       )}
     >
-      {/* Logo — hidden at tablet (shown in TopBar instead) */}
-      <div className="hidden lg:flex items-center gap-2 px-4 mb-8">
-        <div className="w-8 h-8 rounded-lg bg-logo-blue flex items-center justify-center flex-shrink-0">
-          <span className="text-white text-sm font-bold">CR</span>
-        </div>
-        <span className="font-bold text-lg text-logo-blue tracking-tight">Chai Reader</span>
+      {/* Logo — book icon + Chai Reader text in logo-blue (#0D5FD6) */}
+      <div className="hidden lg:flex items-center gap-2.5 px-6 mb-8">
+        <svg className="w-7 h-7 text-logo-blue flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+        </svg>
+        <span className="font-bold text-xl text-logo-blue tracking-tight">Chai Reader</span>
       </div>
 
       {/* Tablet icon placeholder */}
       <div className="lg:hidden flex justify-center mb-8 px-2">
-        <div className="w-8 h-8 rounded-lg bg-logo-blue flex items-center justify-center">
-          <span className="text-white text-xs font-bold">CR</span>
-        </div>
+        <svg className="w-7 h-7 text-logo-blue flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+        </svg>
       </div>
 
       {/* Nav items */}
-      <nav className="flex flex-col gap-1 px-2">
+      <nav className="flex flex-col gap-1.5 px-3">
         {navItems.map(({ label, href, icon: Icon }) => {
           const isActive = href === "/" ? pathname === "/" : pathname.startsWith(href);
           return (
@@ -79,15 +78,15 @@ export function Sidebar({ className }: SidebarProps) {
               href={href}
               title={label}
               className={cn(
-                "flex items-center gap-3 rounded-pill px-3 py-2.5 transition-all duration-150",
+                "flex items-center gap-3.5 rounded-pill px-4 py-2.5 transition-all duration-150",
                 "text-sm font-medium",
                 "lg:justify-start justify-center",
                 isActive
-                  ? "bg-accent-red text-white"
-                  : "text-text-muted hover:text-text-primary hover:bg-surface-hero",
+                  ? "bg-white dark:bg-slate-800 text-text-primary shadow-sm"
+                  : "text-text-muted hover:text-text-primary hover:bg-white/60 dark:hover:bg-slate-800/50",
               )}
             >
-              <Icon className="w-[18px] h-[18px] flex-shrink-0" />
+              <Icon className={cn("w-5 h-5 flex-shrink-0", isActive ? "text-text-primary" : "text-text-muted")} />
               <span className="hidden lg:inline">{label}</span>
             </Link>
           );

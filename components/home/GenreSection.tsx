@@ -1,86 +1,87 @@
 'use client';
 
 import { useState } from "react";
-import { Users, Clock, Landmark, Smile, GraduationCap } from "lucide-react";
+import Image from "next/image";
 import { cn } from "@/lib/utils/cn";
 
-// Category circles data (defined here, NOT in the Server page.tsx,
-// because the buttons need onClick handlers which can only live in Client Components)
-const categories = [
-  { label: "People",    Icon: Users,         bg: "bg-pastel-blue"   },
-  { label: "History",   Icon: Clock,         bg: "bg-pastel-peach"  },
-  { label: "Politics",  Icon: Landmark,      bg: "bg-pastel-tan"    },
-  { label: "Kids",      Icon: Smile,         bg: "bg-pastel-cyan"   },
-  { label: "Education", Icon: GraduationCap, bg: "bg-pastel-aqua"   },
+// Genre data with background image URLs matching Figma screenshot 1
+const genres = [
+  {
+    id: "people",
+    label: "People",
+    bgImage: "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=400&q=80",
+  },
+  {
+    id: "history",
+    label: "History",
+    bgImage: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=400&q=80",
+  },
+  {
+    id: "politics",
+    label: "Politics",
+    bgImage: "https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=400&q=80",
+  },
+  {
+    id: "kids",
+    label: "Kids",
+    bgImage: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=400&q=80",
+  },
+  {
+    id: "education",
+    label: "Education",
+    bgImage: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80",
+  },
 ];
 
-const genreFilters = ["People", "History", "Politics", "Kids", "Education"];
-
 /**
- * Client Component that owns all genre interaction state.
- * Extracted from page.tsx so that onClick handlers are defined inside
- * the client boundary — not passed as props across the server/client boundary,
- * which Next.js does not allow.
+ * GenreSection component:
+ * Renders wide oval genre chips with background photos and centered white text,
+ * exactly matching Figma screenshot 1 under "Dive into Different Genres".
  */
 export function GenreSection() {
   const [activeFilter, setActiveFilter] = useState<string | null>(null);
 
   return (
-    <section className="flex flex-col gap-5">
-      <h2 className="font-bold text-text-primary text-lg md:text-xl">
+    <section className="flex flex-col gap-4">
+      <h2 className="font-bold text-text-primary text-xl md:text-2xl tracking-tight">
         Dive into Different Genres
       </h2>
 
-      {/* Pastel category circles */}
-      <div className="flex gap-4 md:gap-6 overflow-x-auto scrollbar-hide pb-2">
-        {categories.map(({ label, Icon, bg }) => (
-          <button
-            key={label}
-            onClick={() => setActiveFilter(activeFilter === label ? null : label)}
-            className="flex flex-col items-center gap-2 flex-shrink-0 group"
-            aria-label={`Browse ${label}`}
-            aria-pressed={activeFilter === label}
-          >
-            <div
+      {/* Horizontal row of oval image pills */}
+      <div className="flex gap-4 overflow-x-auto scrollbar-hide py-1">
+        {genres.map((genre) => {
+          const isActive = activeFilter === genre.id;
+          return (
+            <button
+              key={genre.id}
+              onClick={() => setActiveFilter(isActive ? null : genre.id)}
               className={cn(
-                "w-[100px] h-[100px] md:w-[120px] md:h-[120px] rounded-full flex items-center justify-center",
-                "transition-all duration-200 group-hover:scale-105 group-hover:shadow-md",
-                bg,
-                activeFilter === label && "ring-2 ring-offset-2 ring-text-primary scale-105",
+                "relative group flex items-center justify-center flex-shrink-0",
+                "w-44 h-16 md:w-52 md:h-20 rounded-full overflow-hidden shadow-sm",
+                "transition-all duration-200 cursor-pointer active:scale-95",
+                isActive ? "ring-3 ring-logo-blue scale-105" : "hover:scale-[1.03] hover:shadow-md",
               )}
             >
-              <Icon className="w-8 h-8 md:w-10 md:h-10 text-text-primary/70" />
-            </div>
-            <span
-              className={cn(
-                "text-xs md:text-sm font-medium",
-                activeFilter === label ? "text-text-primary" : "text-text-muted",
-              )}
-            >
-              {label}
-            </span>
-          </button>
-        ))}
-      </div>
+              {/* Background Image */}
+              <Image
+                src={genre.bgImage}
+                alt={genre.label}
+                fill
+                sizes="(max-width: 768px) 176px, 208px"
+                className="object-cover transition-transform duration-500 group-hover:scale-110"
+                unoptimized
+              />
 
-      {/* Dark genre filter pill strip */}
-      <div className="flex gap-2 flex-wrap mt-1">
-        {genreFilters.map((genre) => (
-          <button
-            key={genre}
-            onClick={() => setActiveFilter(activeFilter === genre ? null : genre)}
-            aria-pressed={activeFilter === genre}
-            className={cn(
-              "inline-flex items-center rounded-pill px-3 py-1 text-xs font-medium whitespace-nowrap",
-              "transition-all duration-150 active:scale-95",
-              activeFilter === genre
-                ? "bg-text-primary text-white"
-                : "bg-pill-dark text-white hover:opacity-80",
-            )}
-          >
-            {genre}
-          </button>
-        ))}
+              {/* Dark Overlay gradient for contrast */}
+              <div className="absolute inset-0 bg-black/45 group-hover:bg-black/35 transition-colors" />
+
+              {/* Centered White Label Text */}
+              <span className="relative z-10 font-semibold text-white text-base md:text-lg tracking-wide drop-shadow-sm">
+                {genre.label}
+              </span>
+            </button>
+          );
+        })}
       </div>
     </section>
   );

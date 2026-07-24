@@ -1,7 +1,5 @@
 import Image from "next/image";
 import { Pill } from "@/components/ui/Pill";
-import { Button } from "@/components/ui/Button";
-import { MessageCircle } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
 import type { Author } from "@/types";
 
@@ -11,54 +9,45 @@ interface AuthorHeroProps {
 }
 
 /**
- * Author profile hero — large portrait photo (left) + name, bio, genre pills, action buttons (right).
- * Layout reverses to stacked on mobile.
+ * Author profile hero — matching exact Figma screenshot 3 specs:
+ * Square portrait photo (left) + name, bio paragraph, blue genre pills (right).
  */
 export function AuthorHero({ author, className }: AuthorHeroProps) {
   return (
     <div
       className={cn(
-        "flex flex-col sm:flex-row gap-6 md:gap-10 items-start",
-        "rounded-card bg-surface-card border border-border-subtle p-6 md:p-8",
+        "flex flex-col sm:flex-row gap-6 md:gap-8 items-start",
+        "p-2 md:p-4",
         className,
       )}
     >
-      {/* Author portrait */}
-      <div className="relative w-32 h-32 sm:w-44 sm:h-44 rounded-card overflow-hidden flex-shrink-0 bg-surface-hero">
+      {/* Author portrait — square rounded photo */}
+      <div className="relative w-40 h-40 sm:w-52 sm:h-52 rounded-2xl overflow-hidden flex-shrink-0 bg-surface-hero shadow-xs">
         <Image
           src={author.photo}
           alt={author.name}
           fill
-          sizes="(max-width: 640px) 128px, 176px"
+          sizes="(max-width: 640px) 160px, 208px"
           className="object-cover"
           unoptimized
         />
       </div>
 
       {/* Author info */}
-      <div className="flex flex-col gap-4 flex-1 min-w-0">
-        <div className="flex flex-col gap-1">
-          <h1 className="font-bold text-text-primary text-2xl md:text-3xl">{author.name}</h1>
-        </div>
+      <div className="flex flex-col gap-3 flex-1 min-w-0 pt-1">
+        <h1 className="font-bold text-text-primary text-3xl md:text-4xl tracking-tight">
+          {author.name}
+        </h1>
 
-        <p className="text-text-muted text-sm leading-relaxed line-clamp-4">{author.bio}</p>
+        <p className="text-text-muted text-sm md:text-base leading-relaxed">
+          {author.bio}
+        </p>
 
-        {/* Genre tags */}
-        <div className="flex flex-wrap gap-2">
+        {/* Blue Genre Tags — matching Figma screenshot 3 */}
+        <div className="flex flex-wrap gap-2 mt-2">
           {author.genreTags.map((tag) => (
-            <Pill key={tag} label={tag} variant="pastel" />
+            <Pill key={tag} label={tag} variant="blue" />
           ))}
-        </div>
-
-        {/* Action buttons */}
-        <div className="flex gap-3 flex-wrap">
-          <Button variant="primary" size="md" className="gap-2">
-            <MessageCircle className="w-4 h-4" />
-            Chat with Author
-          </Button>
-          <Button variant="outline" size="md">
-            Follow
-          </Button>
         </div>
       </div>
     </div>
