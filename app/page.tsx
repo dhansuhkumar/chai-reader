@@ -69,24 +69,29 @@ export default async function HomePage() {
             international book fairs.
           </p>
           <div className="flex gap-3 mt-3">
-            <Button variant="ghost" size="md" className="gap-2 text-text-primary hover:bg-slate-100 dark:hover:bg-slate-700 font-semibold text-base p-0">
-              Explore More <ArrowRight className="w-5 h-5" />
-            </Button>
+            <Link href="/shelf/new-arrivals">
+              <Button variant="ghost" size="md" className="gap-2 text-text-primary hover:bg-slate-100 dark:hover:bg-slate-700 font-semibold text-base p-0 cursor-pointer">
+                Explore More <ArrowRight className="w-5 h-5" />
+              </Button>
+            </Link>
           </div>
         </div>
 
         {/* Hero book cover */}
-        <div className="relative w-36 h-52 md:w-44 md:h-64 flex-shrink-0 rounded-xl overflow-hidden shadow-2xl rotate-3 transition-transform hover:rotate-0 duration-300">
+        <Link
+          href="/books/death-before-breakfast"
+          className="relative w-36 h-52 md:w-44 md:h-64 flex-shrink-0 rounded-xl overflow-hidden shadow-2xl rotate-3 transition-transform hover:rotate-0 duration-300 group cursor-pointer"
+        >
           <Image
             src="https://covers.openlibrary.org/b/id/12818862-L.jpg"
-            alt="Life of the Wild"
+            alt="Death before Breakfast"
             fill
             priority
             sizes="(max-width: 768px) 144px, 176px"
-            className="object-cover"
+            className="object-cover group-hover:scale-105 transition-transform"
             unoptimized
           />
-        </div>
+        </Link>
       </section>
 
       {/* ── "Dive into Different Genres" ─────────────────────────────────── */}
