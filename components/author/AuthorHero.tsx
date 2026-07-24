@@ -1,5 +1,11 @@
+'use client';
+
+import { useState } from "react";
 import Image from "next/image";
+import { MessageCircle } from "lucide-react";
 import { Pill } from "@/components/ui/Pill";
+import { Button } from "@/components/ui/Button";
+import { AiChatDrawer } from "@/components/chat/AiChatDrawer";
 import { cn } from "@/lib/utils/cn";
 import type { Author } from "@/types";
 
@@ -11,13 +17,16 @@ interface AuthorHeroProps {
 /**
  * Author profile hero — matching exact Figma screenshot 3 specs:
  * Square portrait photo (left) + name, bio paragraph, blue genre pills (right).
+ * Clicking "Chat with Author" opens the live AI chat drawer.
  */
 export function AuthorHero({ author, className }: AuthorHeroProps) {
+  const [chatOpen, setChatOpen] = useState(false);
+
   return (
     <div
       className={cn(
         "flex flex-col sm:flex-row gap-6 md:gap-8 items-start",
-        "p-2 md:p-4",
+        "p-2 md:p-4 relative",
         className,
       )}
     >
@@ -44,12 +53,35 @@ export function AuthorHero({ author, className }: AuthorHeroProps) {
         </p>
 
         {/* Blue Genre Tags — matching Figma screenshot 3 */}
-        <div className="flex flex-wrap gap-2 mt-2">
+        <div className="flex flex-wrap gap-2 mt-1">
           {author.genreTags.map((tag) => (
             <Pill key={tag} label={tag} variant="blue" />
           ))}
         </div>
+
+        {/* Interactive Chat with Author button */}
+        <div className="mt-2">
+          <Button
+            variant="primary"
+            size="md"
+            onClick={() => setChatOpen(true)}
+            className="gap-2 rounded-full px-6"
+          >
+            <MessageCircle className="w-4 h-4 text-purple-400" />
+            Chat with Author
+          </Button>
+        </div>
       </div>
+
+      {/* AI Chat Drawer for Author */}
+      <AiChatDrawer
+        isOpen={chatOpen}
+        onClose={() => setChatOpen(false)}
+        title={author.name}
+        subtitle="AI Author Persona"
+        coverImage={author.photo}
+        type="author"
+      />
     </div>
   );
 }
