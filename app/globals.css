@@ -1,26 +1,118 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ─────────────────────────────────────────────────────────────────────────────
+   Chai Reader — Design Token Theme (Tailwind v4 @theme)
+   Every token here corresponds to styles/tokens.ts (TypeScript source of truth).
+   Tailwind v4 generates utility classes from --color-*, --font-*, --radius-*:
+     --color-surface-page  →  bg-surface-page / text-surface-page / border-surface-page
+     --radius-card         →  rounded-card
+     --font-body           →  font-body
+   ───────────────────────────────────────────────────────────────────────────── */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@theme {
+  /* ─── Surfaces ───────────────────────────────────────────────────────────── */
+  --color-surface-page:   #F8FAFC;
+  --color-surface-card:   #FFFFFF;
+  --color-surface-hero:   #F1F5F9;
+  --color-surface-footer: #F4F9FF;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* ─── Brand (logo + links ONLY — not used for buttons) ───────────────────── */
+  --color-logo-blue:      #0D5FD6;
+
+  /* ─── Primary Buttons ────────────────────────────────────────────────────── */
+  --color-btn-primary:    #2E2E2E;
+
+  /* ─── Accent ─────────────────────────────────────────────────────────────── */
+  --color-accent-red:     #C62123;
+
+  /* ─── Text ───────────────────────────────────────────────────────────────── */
+  --color-text-primary:   #0F172A;
+  --color-text-muted:     #64748B;
+
+  /* ─── Borders ────────────────────────────────────────────────────────────── */
+  --color-border:         #E4E4E4;
+  --color-border-subtle:  #EAEAE6;
+
+  /* ─── Dark Pill Chips ────────────────────────────────────────────────────── */
+  --color-pill-dark:      #1E293B;
+
+  /* ─── Category Pastel Circles ────────────────────────────────────────────── */
+  --color-pastel-blue:    #C9E2F4;
+  --color-pastel-peach:   #FFE4CF;
+  --color-pastel-cyan:    #E7FAFB;
+  --color-pastel-tan:     #FFEAD9;
+  --color-pastel-aqua:    #A4EFFE;
+  --color-pastel-yellow:  #FFF8D7;
+
+  /* ─── Typography ─────────────────────────────────────────────────────────── */
+  /* TODO: verify exact family name against Figma Dev Mode — click any text layer */
+  --font-body: var(--font-inter), 'Inter', system-ui, sans-serif;
+
+  /* ─── Border Radius ──────────────────────────────────────────────────────── */
+  --radius-pill:   9999px;
+  --radius-card:   12px;
+  --radius-circle: 9999px;
+
+  /* ─── Animations ─────────────────────────────────────────────────────────── */
+  --animate-shimmer:  shimmer 1.5s infinite linear;
+  --animate-fade-in:  fadeIn 0.25s ease-out;
+  --animate-slide-up: slideUp 0.3s ease-out;
+
+  @keyframes shimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position:  200% center; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0);   }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0);    }
   }
 }
 
+/* ─── Base Styles ─────────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-surface-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Scrollbar Utilities ─────────────────────────────────────────────────── */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ─── Shimmer Skeleton ────────────────────────────────────────────────────── */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 25%,
+    #e8e8e8 50%,
+    #f0f0f0 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+/* ─── Card Hover ──────────────────────────────────────────────────────────── */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
 }

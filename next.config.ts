@@ -1,7 +1,17 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Uncomment the line below to enable static export for Capacitor packaging:
+  // output: "export",
+
+  images: {
+    // Required when output: "export" is active — Capacitor builds are fully static
+    unoptimized: true,
+    remotePatterns: [
+      { protocol: "https", hostname: "picsum.photos" },
+      { protocol: "https", hostname: "covers.openlibrary.org" },
+    ],
+  },
 };
 
 export default nextConfig;
