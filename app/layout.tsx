@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Shell } from "@/components/layout/Shell";
+import { WishlistProvider } from "@/context/WishlistContext";
 import "./globals.css";
 
-// TODO: verify exact family name against Figma Dev Mode — click any text layer
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
@@ -26,7 +26,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} h-full`}>
       <body className="min-h-full font-body antialiased">
-        <Shell>{children}</Shell>
+        <WishlistProvider>
+          <Shell>{children}</Shell>
+        </WishlistProvider>
       </body>
     </html>
   );

@@ -12,10 +12,8 @@ interface BookCardProps {
 }
 
 /**
- * Reusable book card — matching exact Figma specs:
- * 1. 2:3 cover image with white circle heart icon on top right.
- * 2. Title (bold, 1-line truncate).
- * 3. Author ("by {author}" in blue/gray text).
+ * Reusable book card matching Figma specs.
+ * Includes WishlistHeart connected to the WishlistContext.
  */
 export function BookCard({ book, className }: BookCardProps) {
   return (
@@ -23,7 +21,7 @@ export function BookCard({ book, className }: BookCardProps) {
       href={`/books/${book.slug}`}
       className={cn(
         "group flex flex-col rounded-card overflow-hidden",
-        "bg-surface-card border border-border-subtle/70",
+        "bg-surface-card border border-border-subtle/80",
         "card-hover flex-shrink-0",
         "w-[160px] md:w-[180px]",
         className,
@@ -39,7 +37,7 @@ export function BookCard({ book, className }: BookCardProps) {
           className="object-cover transition-transform duration-300 group-hover:scale-105"
           unoptimized
         />
-        <WishlistHeart />
+        <WishlistHeart slug={book.slug} />
       </div>
 
       {/* Card body */}

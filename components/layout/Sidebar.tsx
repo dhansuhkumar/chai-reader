@@ -13,6 +13,7 @@ import {
   BookMarked,
   Settings,
 } from "lucide-react";
+import { ChaiReaderLogo } from "@/components/ui/ChaiReaderLogo";
 import { cn } from "@/lib/utils/cn";
 
 const navItems = [
@@ -32,11 +33,10 @@ interface SidebarProps {
 }
 
 /**
- * Left navigation sidebar.
- * Warm cream background (#FFFDF3) in light mode to match Figma exact specs.
- * Desktop: 240px fixed column with full icon + label nav items.
- * Tablet (md): 64px icon-only strip.
- * Mobile: hidden — replaced by <BottomNav />.
+ * Left navigation sidebar:
+ * - Warm cream background (#FFFDF3) in light mode
+ * - ChaiReaderLogo in blue (#0D5FD6) + dark text
+ * - High contrast nav links in light and dark modes
  */
 export function Sidebar({ className }: SidebarProps) {
   const pathname = usePathname();
@@ -46,29 +46,28 @@ export function Sidebar({ className }: SidebarProps) {
       className={cn(
         "hidden md:flex flex-col",
         "w-16 lg:w-60",
-        "min-h-screen bg-surface-sidebar border-r border-border-subtle/60",
+        "min-h-screen bg-surface-sidebar border-r border-border-subtle/70",
         "fixed top-0 left-0 z-30",
         "pt-6 pb-6",
         "transition-[width,background-color] duration-300",
         className,
       )}
     >
-      {/* Logo — book icon + Chai Reader text in logo-blue (#0D5FD6) */}
-      <div className="hidden lg:flex items-center gap-2.5 px-6 mb-8">
-        <svg className="w-7 h-7 text-logo-blue flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
-        </svg>
-        <span className="font-bold text-xl text-logo-blue tracking-tight">Chai Reader</span>
+      {/* Chai Reader Logo */}
+      <div className="hidden lg:flex items-center px-6 mb-8">
+        <Link href="/">
+          <ChaiReaderLogo />
+        </Link>
       </div>
 
-      {/* Tablet icon placeholder */}
+      {/* Tablet Icon Logo */}
       <div className="lg:hidden flex justify-center mb-8 px-2">
-        <svg className="w-7 h-7 text-logo-blue flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
-        </svg>
+        <Link href="/">
+          <ChaiReaderLogo iconOnly />
+        </Link>
       </div>
 
-      {/* Nav items */}
+      {/* Nav items — high contrast text */}
       <nav className="flex flex-col gap-1.5 px-3">
         {navItems.map(({ label, href, icon: Icon }) => {
           const isActive = href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -82,11 +81,11 @@ export function Sidebar({ className }: SidebarProps) {
                 "text-sm font-medium",
                 "lg:justify-start justify-center",
                 isActive
-                  ? "bg-white dark:bg-slate-800 text-text-primary shadow-sm"
-                  : "text-text-muted hover:text-text-primary hover:bg-white/60 dark:hover:bg-slate-800/50",
+                  ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs font-semibold"
+                  : "text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/50",
               )}
             >
-              <Icon className={cn("w-5 h-5 flex-shrink-0", isActive ? "text-text-primary" : "text-text-muted")} />
+              <Icon className={cn("w-5 h-5 flex-shrink-0", isActive ? "text-logo-blue" : "text-slate-500 dark:text-slate-400")} />
               <span className="hidden lg:inline">{label}</span>
             </Link>
           );

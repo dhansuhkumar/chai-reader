@@ -1,33 +1,34 @@
 'use client';
 
-import { useState } from "react";
 import { Heart } from "lucide-react";
+import { useWishlist } from "@/context/WishlistContext";
 import { cn } from "@/lib/utils/cn";
 
 interface WishlistHeartProps {
-  initialLiked?: boolean;
+  slug: string;
   className?: string;
 }
 
 /**
  * Wishlist heart button — white circle with heart icon.
- * Positioned top-right over book covers as shown in Figma designs.
+ * Connected to WishlistContext so toggling adds/removes the book from Liked Books.
  */
-export function WishlistHeart({ initialLiked = false, className }: WishlistHeartProps) {
-  const [liked, setLiked] = useState(initialLiked);
+export function WishlistHeart({ slug, className }: WishlistHeartProps) {
+  const { isWishlisted, toggleWishlist } = useWishlist();
+  const liked = isWishlisted(slug);
 
   return (
     <button
       onClick={(e) => {
         e.preventDefault();
         e.stopPropagation();
-        setLiked(!liked);
+        toggleWishlist(slug);
       }}
       aria-label={liked ? "Remove from wishlist" : "Add to wishlist"}
       className={cn(
         "absolute top-2.5 right-2.5 z-10 flex items-center justify-center",
         "w-7 h-7 rounded-full bg-white shadow-sm transition-transform duration-150 active:scale-90",
-        "hover:bg-slate-50",
+        "hover:bg-slate-50 cursor-pointer",
         className,
       )}
     >
