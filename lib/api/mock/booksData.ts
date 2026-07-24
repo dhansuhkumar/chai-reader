@@ -352,6 +352,26 @@ export const shelfBookMap: Record<string, string[]> = {
     "thinking-fast-and-slow",
     "atomic-habits",
   ],
+  people: [
+    "mans-search-for-meaning",
+    "sapiens",
+    "atomic-habits",
+  ],
+  history: [
+    "sapiens",
+    "1984",
+    "death-before-breakfast",
+  ],
+  politics: [
+    "1984",
+    "sapiens",
+    "zero-to-one",
+  ],
+  education: [
+    "thinking-fast-and-slow",
+    "atomic-habits",
+    "sapiens",
+  ],
   "you-might-also-like": [
     "the-psychology-of-money",
     "atomic-habits",

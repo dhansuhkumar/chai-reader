@@ -2,9 +2,6 @@ import type { Book, Shelf } from "@/types";
 import { allBooks, booksBySlug, shelfBookMap } from "./mock/booksData";
 import { allAuthors, authorsBySlug } from "./mock/authorsData";
 
-// ─── Simulated network latency ────────────────────────────────────────────────
-// This small delay makes loading states actually visible in the demo.
-// Remove entirely when swapping to a real backend.
 const delay = (ms = 80) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 function maybeThrow() {
@@ -18,20 +15,22 @@ function maybeThrow() {
 const shelfMeta: Record<string, { title: string; subtitle: string }> = {
   "new-arrivals":  { title: "New Arrivals",         subtitle: "Trending books among readers" },
   "best-sellers":  { title: "Our Best Sellers",     subtitle: "Trending books among readers" },
-  "crime-fiction": { title: "Crime Fiction",        subtitle: "Trending books among readers" },
-  "non-fiction":   { title: "Non Fiction Books",    subtitle: "Trending books among readers" },
-  academics:       { title: "Academics",            subtitle: "Trending books among readers" },
-  business:        { title: "Business",             subtitle: "Trending books among readers" },
-  "tech-books":    { title: "Tech Books",           subtitle: "Trending books among readers" },
-  classics:        { title: "Classics",             subtitle: "Trending books among readers" },
+  "self-help":     { title: "Self Help Books",      subtitle: "Personal growth & psychology books" },
+  "crime-fiction": { title: "Crime Fiction",        subtitle: "Mystery & detective thrillers" },
+  "non-fiction":   { title: "Non Fiction Books",    subtitle: "Real stories & history" },
+  academics:       { title: "Academics",            subtitle: "Educational & reference books" },
+  business:        { title: "Business Books",       subtitle: "Finance & entrepreneurship" },
+  "tech-books":    { title: "Tech Books",           subtitle: "Software & AI technology" },
+  kids:            { title: "Kids & Young Adult",   subtitle: "Stories for younger minds" },
+  classics:        { title: "Classics",             subtitle: "Timeless literary masterpieces" },
+  people:          { title: "People & Biographies", subtitle: "Inspiring lives & memoirs" },
+  history:         { title: "History",              subtitle: "Moments that shaped our world" },
+  politics:        { title: "Politics & Society",   subtitle: "Government & social thought" },
+  education:       { title: "Education",            subtitle: "Learning & knowledge guides" },
 };
 
 // ─── API Functions ────────────────────────────────────────────────────────────
 
-/**
- * Returns books for a single shelf by id.
- * Shape: { id, title, subtitle, type, books }
- */
 export async function getShelf(id: string): Promise<Shelf | null> {
   await delay();
   maybeThrow();
@@ -47,10 +46,6 @@ export async function getShelf(id: string): Promise<Shelf | null> {
   return { id, ...meta, type: "books", books };
 }
 
-/**
- * Returns all shelves for the Home page.
- * Includes the "speak-with-authors" and "famous-authors" special shelves too.
- */
 export async function getAllShelves(): Promise<Shelf[]> {
   await delay();
   maybeThrow();
@@ -77,7 +72,7 @@ export async function getAllShelves(): Promise<Shelf[]> {
       books: [],
       authors: speakWithAuthors,
     } as Shelf,
-    ...(standardShelves.filter((s): s is Shelf => s !== null).slice(2, 5)), // crime, non-fiction, academics
+    ...(standardShelves.filter((s): s is Shelf => s !== null).slice(2, 5)), // self-help, crime, non-fiction
     {
       id: "famous-authors",
       title: "Famous Authors",
@@ -86,22 +81,16 @@ export async function getAllShelves(): Promise<Shelf[]> {
       books: [],
       authors: famousAuthors,
     } as Shelf,
-    ...(standardShelves.filter((s): s is Shelf => s !== null).slice(5)), // business, tech, classics
+    ...(standardShelves.filter((s): s is Shelf => s !== null).slice(5)), // academics, business, tech, kids, classics, etc.
   ];
 }
 
-/**
- * Returns a single book by slug, or null if not found.
- */
 export async function getBook(slug: string): Promise<Book | null> {
   await delay();
   maybeThrow();
   return booksBySlug.get(slug) ?? null;
 }
 
-/**
- * Returns "You might also like" books for a given book (excludes the current book).
- */
 export async function getRecommendations(currentSlug: string): Promise<Book[]> {
   await delay();
   const slugs = shelfBookMap["you-might-also-like"] ?? [];
@@ -111,9 +100,6 @@ export async function getRecommendations(currentSlug: string): Promise<Book[]> {
     .filter((b): b is Book => b !== undefined);
 }
 
-/**
- * All book slugs — used in generateStaticParams for static export.
- */
 export function getAllBookSlugs(): string[] {
   return allBooks.map((b) => b.slug);
 }

@@ -19,6 +19,10 @@ const validShelfIds = [
   "crime-fiction",
   "non-fiction",
   "academics",
+  "people",
+  "history",
+  "politics",
+  "education",
 ];
 
 export async function generateStaticParams() {

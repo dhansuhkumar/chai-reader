@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils/cn";
 
@@ -37,10 +37,9 @@ const genres = [
  * GenreSection component:
  * Renders wide oval genre chips with background photos and centered white text,
  * exactly matching Figma screenshot 1 under "Dive into Different Genres".
+ * Clicking any genre pill navigates directly to /shelf/[id].
  */
 export function GenreSection() {
-  const [activeFilter, setActiveFilter] = useState<string | null>(null);
-
   return (
     <section className="flex flex-col gap-4">
       <h2 className="font-bold text-text-primary text-xl md:text-2xl tracking-tight">
@@ -49,39 +48,37 @@ export function GenreSection() {
 
       {/* Horizontal row of oval image pills */}
       <div className="flex gap-4 overflow-x-auto scrollbar-hide py-1">
-        {genres.map((genre) => {
-          const isActive = activeFilter === genre.id;
-          return (
-            <button
-              key={genre.id}
-              onClick={() => setActiveFilter(isActive ? null : genre.id)}
-              className={cn(
-                "relative group flex items-center justify-center flex-shrink-0",
-                "w-44 h-16 md:w-52 md:h-20 rounded-full overflow-hidden shadow-sm",
-                "transition-all duration-200 cursor-pointer active:scale-95",
-                isActive ? "ring-3 ring-logo-blue scale-105" : "hover:scale-[1.03] hover:shadow-md",
-              )}
-            >
-              {/* Background Image */}
-              <Image
-                src={genre.bgImage}
-                alt={genre.label}
-                fill
-                sizes="(max-width: 768px) 176px, 208px"
-                className="object-cover transition-transform duration-500 group-hover:scale-110"
-                unoptimized
-              />
+        {genres.map((genre) => (
+          <Link
+            key={genre.id}
+            href={`/shelf/${genre.id}`}
+            aria-label={`Browse ${genre.label} genre shelf`}
+            className={cn(
+              "relative group flex items-center justify-center flex-shrink-0",
+              "w-44 h-16 md:w-52 md:h-20 rounded-full overflow-hidden shadow-sm",
+              "transition-all duration-200 cursor-pointer active:scale-95",
+              "hover:scale-[1.03] hover:shadow-md hover:ring-2 hover:ring-logo-blue/50",
+            )}
+          >
+            {/* Background Image */}
+            <Image
+              src={genre.bgImage}
+              alt={genre.label}
+              fill
+              sizes="(max-width: 768px) 176px, 208px"
+              className="object-cover transition-transform duration-500 group-hover:scale-110"
+              unoptimized
+            />
 
-              {/* Dark Overlay gradient for contrast */}
-              <div className="absolute inset-0 bg-black/45 group-hover:bg-black/35 transition-colors" />
+            {/* Dark Overlay gradient for contrast */}
+            <div className="absolute inset-0 bg-black/45 group-hover:bg-black/35 transition-colors" />
 
-              {/* Centered White Label Text */}
-              <span className="relative z-10 font-semibold text-white text-base md:text-lg tracking-wide drop-shadow-sm">
-                {genre.label}
-              </span>
-            </button>
-          );
-        })}
+            {/* Centered White Label Text */}
+            <span className="relative z-10 font-semibold text-white text-base md:text-lg tracking-wide drop-shadow-sm">
+              {genre.label}
+            </span>
+          </Link>
+        ))}
       </div>
     </section>
   );
