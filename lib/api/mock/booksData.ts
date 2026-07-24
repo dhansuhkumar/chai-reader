@@ -695,7 +695,7 @@ export const shelfBookMap: Record<string, string[]> = {
     "introduction-to-physics",
     "learn-english-grammar",
     "atomic-habits",
-    "introduction-to-physics",
+    "five-point-someone",
   ],
   business: [
     "the-psychology-of-money",
@@ -711,7 +711,7 @@ export const shelfBookMap: Record<string, string[]> = {
     "web-technology-essentials",
     "the-tech-age",
     "zero-to-one",
-    "mans-search-for-meaning",
+    "introduction-to-physics",
   ],
   classics: [
     "the-alchemist",
