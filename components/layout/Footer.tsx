@@ -1,30 +1,34 @@
 import Link from "next/link";
+import { ChaiReaderLogo } from "@/components/ui/ChaiReaderLogo";
 import { cn } from "@/lib/utils/cn";
 
 const quickLinks = [
-  { label: "About", href: "#" },
-  { label: "Contact", href: "#" },
-  { label: "Home", href: "/" },
-  { label: "FAQ", href: "#" },
-  { label: "Help Center", href: "#" },
+  { label: "Browse Books",  href: "/"                      },
+  { label: "New Arrivals",  href: "/shelf/new-arrivals"     },
+  { label: "Bestsellers",   href: "/shelf/best-sellers"     },
+  { label: "Famous Authors",href: "/authors"               },
+  { label: "Liked Books",   href: "/wishlist"              },
 ];
 
-const partnerLinks = [
-  { label: "For Authors", href: "#" },
-  { label: "For Publishers", href: "#" },
-  { label: "Become a Partner", href: "#" },
+const categoryLinks = [
+  { label: "Self Help",     href: "/shelf/self-help"       },
+  { label: "Business",      href: "/shelf/business"        },
+  { label: "Tech Books",    href: "/shelf/tech-books"      },
+  { label: "Kids",          href: "/shelf/kids"            },
+  { label: "Classics",      href: "/shelf/classics"        },
 ];
 
-const legalLinks = [
-  { label: "Terms & Conditions", href: "#" },
-  { label: "Privacy Policy", href: "#" },
-  { label: "Cookie Policy", href: "#" },
+const accountLinks = [
+  { label: "Settings",      href: "/settings"              },
+  { label: "Reading Goals", href: "/settings"              },
+  { label: "AI Companion",  href: "/shelf/new-arrivals"     },
+  { label: "Wishlist",      href: "/wishlist"              },
 ];
 
 const linkColumns = [
-  { heading: "Quick Links",   links: quickLinks   },
-  { heading: "For Partners",  links: partnerLinks },
-  { heading: "Legal",         links: legalLinks   },
+  { heading: "Quick Links",   links: quickLinks    },
+  { heading: "Categories",    links: categoryLinks },
+  { heading: "Preferences",   links: accountLinks  },
 ];
 
 interface FooterProps {
@@ -32,44 +36,40 @@ interface FooterProps {
 }
 
 /**
- * Site footer — light blue-white background, decorative wave, 3 link columns, brand blurb.
+ * Site footer — responsive 4-column layout with functional links, brand blurb, and SVG wave decoration.
  */
 export function Footer({ className }: FooterProps) {
   return (
-    <footer className={cn("bg-surface-footer mt-16", className)}>
+    <footer className={cn("bg-surface-footer dark:bg-slate-900/80 mt-16 border-t border-border-subtle", className)}>
       {/* Decorative wave */}
       <div className="overflow-hidden leading-none">
         <svg
-          viewBox="0 0 1440 60"
-          className="w-full h-14 text-surface-footer fill-current"
+          viewBox="0 0 1440 48"
+          className="w-full h-10 text-surface-footer dark:text-slate-900 fill-current opacity-80"
           preserveAspectRatio="none"
           aria-hidden="true"
         >
-          <path d="M0,40 C360,0 1080,80 1440,40 L1440,0 L0,0 Z" fill="#EBF3FB" />
+          <path d="M0,32 C360,0 1080,64 1440,32 L1440,0 L0,0 Z" fill="#EBF3FB" />
         </svg>
       </div>
 
-      <div className="max-w-6xl mx-auto px-6 py-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div className="max-w-7xl mx-auto px-6 py-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
           {/* Brand column */}
           <div className="flex flex-col gap-4 lg:col-span-1">
-            <Link href="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-logo-blue flex items-center justify-center">
-                <span className="text-white text-sm font-bold">CR</span>
-              </div>
-              <span className="font-bold text-logo-blue text-lg">Chai Reader</span>
+            <Link href="/" className="flex items-center">
+              <ChaiReaderLogo />
             </Link>
             <p className="text-sm text-text-muted leading-relaxed">
               Chai Reader is an AI-powered book commerce platform designed to transform how people
-              discover and experience books through reading, chatting with books, and more. It is
-              owned and operated by Ailaysa Technologies Pvt Ltd.
+              discover and experience books through reading, chatting with books, and author interaction.
             </p>
           </div>
 
           {/* Link columns */}
           {linkColumns.map(({ heading, links }) => (
             <div key={heading} className="flex flex-col gap-3">
-              <h3 className="font-semibold text-text-primary text-sm">{heading}</h3>
+              <h3 className="font-semibold text-text-primary text-sm tracking-wide">{heading}</h3>
               <ul className="flex flex-col gap-2">
                 {links.map(({ label, href }) => (
                   <li key={label}>
@@ -86,8 +86,12 @@ export function Footer({ className }: FooterProps) {
           ))}
         </div>
 
-        <div className="mt-10 pt-6 border-t border-border-subtle text-center text-xs text-text-muted">
-          © {new Date().getFullYear()} Ailaysa Technologies Pvt Ltd. All rights reserved.
+        <div className="mt-10 pt-6 border-t border-border-subtle flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-text-muted">
+          <span>© {new Date().getFullYear()} Ailaysa Technologies Pvt Ltd. All rights reserved.</span>
+          <div className="flex gap-4">
+            <Link href="/" className="hover:underline">Terms & Conditions</Link>
+            <Link href="/" className="hover:underline">Privacy Policy</Link>
+          </div>
         </div>
       </div>
     </footer>
